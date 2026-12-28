@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсовой проект: Библиографический помощник</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background: #3498db;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        p {
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        ul {
+            list-style-type: square;
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        a:hover {
+            color: #2c3e50;
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 0.9em;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Веб-сервис «Библиографический помощник»</h1>
+    <td>Автоматическая проверка и коррекция списков литературы по ГОСТ Р 7.0.100–2018</td>
+</header>
+
+<div class="container">
+    <h2>О проекте</h2>
+    <p>Данный курсовой проект посвящен разработке веб-приложения для автоматизации оформления библиографических списков. Сервис анализирует введенный пользователем текст, выявляет нарушения стандартов <span class="highlight">ГОСТ Р 7.0.100–2018</span>, <span class="highlight">ГОСТ Р 7.0.83–2013</span> и <span class="highlight">ГОСТ Р 7.0.12–2011</span>, а также предлагает исправления.</p>
+    
+    <h2>Основные задачи проекта</h2>
+    <ul>
+        <li>Обзор существующих стандартов библиографического описания и анализ типичных ошибок студентов.</li>
+        <li>Разработка алгоритмов сегментации текста и нормализации библиографических записей.</li>
+        <li>Реализация конвейерной обработки данных с использованием регулярных выражений.</li>
+        <li>Создание клиент-серверного приложения на базе <strong>Python</strong> и фреймворка <strong>FastAPI</strong>.</li>
+        <li>Визуализация результатов анализа с цветовой подсветкой ошибок и аннотаций.</li>
+    </ul>
+
+    <h2>Интерфейс сервиса</h2>
+    <img src="l1.png" alt="Интерфейс веб-сервиса">
+
+    <h2>Сравнение с аналогами</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Сервис</th>
+                <th>Основная функция</th>
+                <th>Недостаток</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Snoska</td>
+                <td>Распознавание источников с помощью ИИ</td>
+                <td>Нет детального анализа ошибок готового текста</td>
+            </tr>
+            <tr>
+                <td>MyBibliography</td>
+                <td>Поиск и генерация записей по базе</td>
+                <td>Не проверяет пользовательский ввод на соответствие ГОСТ</td>
+            </tr>
+            <tr>
+                <td>Biblio-gen</td>
+                <td>Генерация записи по заполненным полям</td>
+                <td>Требует ручного ввода всех метаданных</td>
+            </tr>
+            <tr>
+                <td><strong>Наш сервис</strong></td>
+                <td><strong>Проверка и автокоррекция готового списка</strong></td>
+                <td><strong>—</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Технологический стек</h2>
+    <p>Для реализации бэкенда выбран язык <a href="https://www.python.org/" target="_blank">Python 3.11</a> и асинхронный фреймворк <a href="https://fastapi.tiangolo.com/" target="_blank">FastAPI</a>. Клиентская часть реализована на HTML5, CSS3 и JavaScript. Для шаблонизации используется Jinja2, а в качестве ASGI-сервера — Uvicorn.</p>
+</div>
+
+<footer>
+    <p>&copy; 2026 Машковцев Г.О., группа ПМИб-3301-52-00. ВятГУ, ФКФМН.</p>
+</footer>
+
+</body>
+</html>
